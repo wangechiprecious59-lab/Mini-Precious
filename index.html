@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Sanctuary</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. PRIVATE LOGIN SCREEN -->
+  <div id="login-screen" class="screen active">
+    <div class="login-box">
+      <h2>🔒 Welcome Back</h2>
+      <p>Enter your private account details</p>
+      <input type="email" id="login-email" placeholder="Your Email">
+      <input type="password" id="login-password" placeholder="Your Password">
+      <button onclick="loginUser()">Unlock My Space</button>
+      <p id="login-error" class="error-text"></p>
+    </div>
+  </div>
+
+  <!-- 2. MAIN APP DASHBOARD -->
+  <div id="app-screen" class="screen">
+    <header class="top-bar">
+      <div>
+        <h1>✨ My Sanctuary</h1>
+        <small id="anti-idle-msg">Don't stay idle — you have dreams to fulfill!</small>
+      </div>
+      <div class="top-actions">
+        <button onclick="openSection('admin')" class="btn-admin">⚙️ Admin</button>
+        <button onclick="logoutUser()" class="btn-logout">Lock</button>
+      </div>
+    </header>
+
+    <!-- MORNING WORD & ENCOURAGEMENT CARD -->
+    <section class="morning-banner">
+      <span class="badge">🌅 Morning Word & Lesson</span>
+      <h3 id="daily-verse">"Commit to the Lord whatever you do, and he will establish your plans." — Proverbs 16:3</h3>
+      <p id="verse-lesson"><strong>What it teaches you:</strong> Action defeats idleness. Take one step toward your dreams today.</p>
+      <p id="daily-quote" class="quote">💡 Quote: "Small daily improvements over time lead to stunning results."</p>
+    </section>
+
+    <!-- COLOR-CODED SECTION MENU -->
+    <nav class="section-grid">
+      <button class="card c-faith" onclick="openSection('faith')">🙏 Faith & Prayer VN</button>
+      <button class="card c-money" onclick="openSection('money')">💰 Money & Savings</button>
+      <button class="card c-period" onclick="openSection('period')">🌸 Period & Wellness</button>
+      <button class="card c-dreams" onclick="openSection('dreams')">🚀 Dreams & Focus</button>
+      <button class="card c-habits" onclick="openSection('habits')">📅 Habits & Reflection</button>
+      <button class="card c-life" onclick="openSection('life')">🍔 Fun, Food & Job</button>
+      <button class="card c-videos" onclick="openSection('videos')">💃 Joy & Dance Videos</button>
+      <button class="card c-ask" onclick="openSection('ask')">🤖 Ask & Answer</button>
+    </nav>
+
+    <!-- DYNAMIC WORKSPACE AREA (Each section opens here with its unique color) -->
+    <main id="workspace">
+      
+      <!-- FAITH & PRAYER VN -->
+      <div id="sec-faith" class="panel c-faith-bg">
+        <h2>🙏 Bible Reading & Prayer Voice Notes</h2>
+        <label><input type="checkbox" id="bible-check"> Completed Today's Bible Reading</label>
+        <div class="vn-box">
+          <p>Record a Prayer Voice Note:</p>
+          <button id="record-btn" onclick="toggleRecording()">🎙️ Start Recording Prayer</button>
+          <ul id="prayer-list"></ul>
+        </div>
+      </div>
+
+      <!-- MONEY & SAVINGS CALCULATOR -->
+      <div id="sec-money" class="panel c-money-bg">
+        <h2>💰 Money, Spending & Savings</h2>
+        <div class="stats-row">
+          <div>Saved: <strong id="total-saved">KES 0</strong></div>
+          <div>Spent: <strong id="total-spent">KES 0</strong></div>
+        </div>
+        <input type="text" id="tx-desc" placeholder="What for? (e.g. Lunch, Savings)">
+        <input type="number" id="tx-amount" placeholder="Amount">
+        <select id="tx-type">
+          <option value="save">➕ Add to Savings</option>
+          <option value="spend">➖ Expense / Spending</option>
+        </select>
+        <button onclick="addTransaction()">Save Transaction</button>
+        <ul id="tx-list"></ul>
+      </div>
+
+      <!-- PERIOD TRACKER -->
+      <div id="sec-period" class="panel c-period-bg">
+        <h2>🌸 Monthly Period & Wellness Tracker</h2>
+        <label>Last Period Start Date: <input type="date" id="period-date"></label>
+        <button onclick="savePeriod()">Log Cycle Date</button>
+        <p id="period-prediction"></p>
+      </div>
+
+      <!-- DREAMS & ANTI-IDLENESS -->
+      <div id="sec-dreams" class="panel c-dreams-bg">
+        <h2>🚀 My Dreams & Achievements</h2>
+        <input type="text" id="dream-input" placeholder="Write a dream you must achieve...">
+        <button onclick="addDream()">Pin Dream</button>
+        <ul id="dream-list"></ul>
+      </div>
+
+      <!-- HABITS & REFLECTION -->
+      <div id="sec-habits" class="panel c-habits-bg">
+        <h2>📅 Habits & Weekly/Monthly Reflection</h2>
+        <textarea id="reflection-text" rows="4" placeholder="How am I progressing this week/month?"></textarea>
+        <button onclick="saveReflection()">Save Reflection</button>
+      </div>
+
+      <!-- PLACES TO GO, EAT & JOB MANAGER -->
+      <div id="sec-life" class="panel c-life-bg">
+        <h2>🍔 Places to Go, Eat & Job Tasks</h2>
+        <select id="life-category">
+          <option value="eat">🍽️ Place to Eat</option>
+          <option value="fun">🎡 Place to Have Fun</option>
+          <option value="job">💼 Job Task to Manage</option>
+        </select>
+        <input type="text" id="life-item" placeholder="Add spot or job task...">
+        <button onclick="addLifeItem()">Add to List</button>
+        <ul id="life-list"></ul>
+      </div>
+
+      <!-- VIDEOS (FUNNY, ENCOURAGING, DANCES) -->
+      <div id="sec-videos" class="panel c-videos-bg">
+        <h2>💃 Uplifting, Funny & Dance Corner</h2>
+        <p>Your saved mood-boosters and dance clips appear here.</p>
+        <input type="url" id="video-url" placeholder="Paste YouTube/TikTok link to save">
+        <button onclick="saveVideo()">Save Video</button>
+        <ul id="video-list"></ul>
+      </div>
+
+      <!-- ASK & ANSWER -->
+      <div id="sec-ask" class="panel c-ask-bg">
+        <h2>🤖 Ask Me Anything</h2>
+        <input type="text" id="ask-input" placeholder="Ask a question...">
+        <button onclick="askQuestion()">Get Answer</button>
+        <div id="ask-answer" class="answer-box"></div>
+      </div>
+
+      <!-- ADMIN CONTROL CENTER -->
+      <div id="sec-admin" class="panel c-admin-bg">
+        <h2>⚙️ My Admin Control Center</h2>
+        <label>⏰ Morning Alarm Time: <input type="time" id="alarm-time" value="06:30"></label>
+        <label>❤️ Things I Love (comma separated): <input type="text" id="user-loves" placeholder="e.g. Dancing, Gospel music, Quiet mornings"></label>
+        <label>🚫 Things I Dislike: <input type="text" id="user-dislikes" placeholder="e.g. Wasting time, Negativity"></label>
+        <label>📖 Update Today's Bible Verse: <input type="text" id="admin-verse"></label>
+        <label>💡 Update Lesson / Teaching: <input type="text" id="admin-lesson"></label>
+        <button onclick="saveAdminSettings()">Save All Controls</button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Firebase SDKs (Place right before app.js just like Klasic Uniwear) -->
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <script src="app.js"></script>
+</body>
+</html>
